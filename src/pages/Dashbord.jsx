@@ -2,7 +2,9 @@ import React from "react";
 
 const Dashbord = () => {
   return (
-    <div>Dashbord</div>
+    <div>Dashbord adil khan is here 
+      
+    </div>
   );
 };
 
