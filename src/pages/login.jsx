@@ -1,6 +1,9 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const Login = () => {
+  let navigate = useNavigate();
+
   let [email, setEmail] = useState("");
   let [password, setPassword] = useState("");
   let [showPassword, setShowPassword] = useState(false);
@@ -11,17 +14,17 @@ const Login = () => {
   };
 
   return (
-    <div
-      style={{ background: "radial-gradient(circle at top, #08131f 0%, #03070c 100%)" }}
-      className="min-h-screen w-full flex items-center justify-center p-4 text-white"
-    >
+    <div className="relative min-h-screen w-full bg-[url('/bg.jpg')] bg-cover bg-center bg-no-repeat flex items-center justify-center p-4 text-white">
+      {/* بیک گراؤنڈ تصویر پر ہلکی سی سیاہ تہہ تاکہ کارڈ صاف نظر آئے */}
+      <div className="absolute inset-0 bg-black/45" />
+
       {/* درمیان میں محدود اور خوبصورت کنٹینر (لیفٹ اور رائٹ سے کم) */}
       <div
         style={{
           background: "#04080e",
           boxShadow: "0 18px 45px rgba(0, 0, 0, 0.75)"
         }}
-        className="w-full max-w-md mx-auto rounded-lg border border-white/10 p-6 sm:p-8 flex items-center justify-center"
+        className="relative z-10 w-full max-w-md mx-auto rounded-lg border border-white/10 p-6 sm:p-8 flex items-center justify-center"
       >
         {/* اندر والا ریڈ گلوئنگ کارڈ */}
         <div
@@ -110,9 +113,9 @@ const Login = () => {
 
           {/* Divider ("or") */}
           <div className="my-5 flex items-center gap-3">
-            <div className="h-1px flex-1 bg-white/15" />
+            <div className="h-px flex-1" />
             <span className="text-xs text-gray-300">or</span>
-            <div className="h-1px flex-1 bg-white/15" />
+            <div className="h-px flex-1 " />
           </div>
 
           {/* Register Link */}
@@ -120,6 +123,7 @@ const Login = () => {
             Don&apos;t have an account?{" "}
             <button
               type="button"
+              onClick={() => navigate("/register")}
               style={{ cursor: "pointer" }}
               className="font-semibold text-red-500 hover:underline"
             >

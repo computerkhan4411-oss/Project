@@ -1,6 +1,9 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const Register = () => {
+  let navigate = useNavigate();
+
   let [fullName, setFullName] = useState("");
   let [email, setEmail] = useState("");
   let [password, setPassword] = useState("");
@@ -14,17 +17,17 @@ const Register = () => {
   };
 
   return (
-    <div
-      style={{ background: "radial-gradient(circle at top, #08131f 0%, #03070c 100%)" }}
-      className="min-h-screen w-full flex items-center justify-center p-4 text-white"
-    >
+    <div className="relative min-h-screen w-full bg-[url('/bg.jpg')] bg-cover bg-center bg-no-repeat flex items-center justify-center p-4 text-white">
+      {/* بیک گراؤنڈ تصویر پر ہلکی سی سیاہ تہہ تاکہ کارڈ صاف نظر آئے */}
+      <div className="absolute inset-0 bg-black/45" />
+
       {/* درمیان میں محدود اور خوبصورت کنٹینر */}
       <div
         style={{
           background: "#04080e",
           boxShadow: "0 18px 45px rgba(0, 0, 0, 0.75)"
         }}
-        className="w-full max-w-md mx-auto rounded-3xl border border-white/10 p-6 md:p-8 flex items-center justify-center"
+        className="relative z-10 w-full max-w-md mx-auto rounded-3xl border border-white/10 p-6 md:p-8 flex items-center justify-center"
       >
         {/* اندر والا ریڈ گلوئنگ کارڈ */}
         <div
@@ -50,7 +53,7 @@ const Register = () => {
           </div>
 
           {/* باریک لکیر */}
-          <div className="my-4 h-px w-full bg-white/10" />
+          <div className="my-1 h-px w-full " />
 
           {/* Create Your Account سیکشن */}
           <div className="flex items-center gap-3 mb-5">
@@ -181,7 +184,7 @@ const Register = () => {
                 boxShadow: "0 0 20px rgba(255, 30, 30, 0.55)",
                 cursor: "pointer"
               }}
-              className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl py-3 text-base font-semibold text-white transition hover:brightness-110"
+              className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl py-2 text-base font-semibold text-white transition hover:brightness-110"
             >
               <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
                 <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
@@ -193,10 +196,10 @@ const Register = () => {
           </form>
 
           {/* Divider ("or") */}
-          <div className="my-5 flex items-center gap-3">
-            <div className="h-px flex-1 bg-white/15" />
+          <div className="my-3 flex items-center gap-3">
+            <div className="h-px flex-1 " />
             <span className="text-xs text-gray-300">or</span>
-            <div className="h-px flex-1 bg-white/15" />
+            <div className="h-px flex-1 " />
           </div>
 
           {/* Sign In Link */}
@@ -204,6 +207,7 @@ const Register = () => {
             Already have an account?{" "}
             <button
               type="button"
+              onClick={() => navigate("/")}
               style={{ cursor: "pointer" }}
               className="font-semibold text-red-500 hover:underline"
             >
