@@ -10,7 +10,7 @@ import {
 let adminInfo = {
   image: "/admin.webp",
   fallbackLetter: "A",
-  name: "Admin",
+  name: "Abrahim",
   role: "Administrator"
 };
 
@@ -112,7 +112,7 @@ let recentActivitiesList = [
   { text: "Report generated successfully", time: "15 min ago", color: "bg-red-500" }
 ];
 
-let AdminProfileSection = ({ adminImgError, setAdminImgError }) => (
+let AdminProfileBox = ({ adminImgError, setAdminImgError }) => (
   <div className="flex items-center gap-3 border-l border-gray-700 pl-4">
     {!adminImgError ? (
       <div className="w-12 h-12 rounded-full overflow-hidden flex items-center justify-center border-2 border-red-500 bg-black shrink-0">
@@ -136,7 +136,7 @@ let AdminProfileSection = ({ adminImgError, setAdminImgError }) => (
   </div>
 );
 
-let WelcomeSection = ({ navigate }) => (
+let WelcomeBox = ({ navigate }) => (
   <div className="flex flex-wrap items-center justify-between gap-5">
     <div>
       <h1 className="text-2xl md:text-3xl font-bold">
@@ -168,7 +168,7 @@ let WelcomeSection = ({ navigate }) => (
   </div>
 );
 
-let StatsSection = ({ navigate }) => (
+let StatsBox = ({ navigate }) => (
   <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
     {statsCards.map(item => {
       let Icon = item.icon;
@@ -191,6 +191,46 @@ let StatsSection = ({ navigate }) => (
         </button>
       );
     })}
+  </div>
+);
+
+let AttendanceOverviewBox = ({ period, setPeriod }) => (
+  <div className="2xl:col-span-2 bg-[#111218] border border-gray-800 rounded-2xl p-5">
+    <div className="flex flex-wrap justify-between items-center gap-3 mb-8">
+      <h2 className="text-xl font-bold flex items-center gap-3">
+        <BarChart3 className="text-red-500" size={27} />
+        Attendance Overview
+      </h2>
+
+      <div className="flex gap-2 text-xs">
+        {Object.keys(chartPeriods).map(item => (
+          <button
+            type="button"
+            key={item}
+            onClick={() => setPeriod(item)}
+            className={`px-3 py-2 rounded-lg cursor-pointer ${
+              period === item
+                ? "bg-red-600 text-white"
+                : "bg-[#20212a] text-gray-400"
+            }`}
+          >
+            {item}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div className="h-64 flex items-end justify-around gap-3 border-b border-gray-700">
+      {chartPeriods[period].map(item => (
+        <div
+          key={item.day}
+          className="h-full flex-1 flex flex-col justify-end items-center gap-2"
+        >
+          <div className={`w-3/5 max-w-12 rounded-t-lg bg-linear-to-t from-red-950 to-red-500 hover:from-red-600 transition ${item.height}`} />
+          <span className="text-xs text-gray-300">{item.day}</span>
+        </div>
+      ))}
+    </div>
   </div>
 );
 
@@ -304,7 +344,7 @@ let Dashbord = () => {
               )}
             </div>
 
-            <AdminProfileSection
+            <AdminProfileBox
               adminImgError={adminImgError}
               setAdminImgError={setAdminImgError}
             />
@@ -312,47 +352,11 @@ let Dashbord = () => {
         </header>
 
         <div className="p-5 md:p-8 space-y-6">
-          <WelcomeSection navigate={navigate} />
-          <StatsSection navigate={navigate} />
+          <WelcomeBox navigate={navigate} />
+          <StatsBox navigate={navigate} />
 
           <div className="grid grid-cols-1 2xl:grid-cols-3 gap-5">
-            <div className="2xl:col-span-2 bg-[#111218] border border-gray-800 rounded-2xl p-5">
-              <div className="flex flex-wrap justify-between items-center gap-3 mb-8">
-                <h2 className="text-xl font-bold flex items-center gap-3">
-                  <BarChart3 className="text-red-500" size={27} />
-                  Attendance Overview
-                </h2>
-
-                <div className="flex gap-2 text-xs">
-                  {Object.keys(chartPeriods).map(item => (
-                    <button
-                      type="button"
-                      key={item}
-                      onClick={() => setPeriod(item)}
-                      className={`px-3 py-2 rounded-lg cursor-pointer ${
-                        period === item
-                          ? "bg-red-600 text-white"
-                          : "bg-[#20212a] text-gray-400"
-                      }`}
-                    >
-                      {item}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="h-64 flex items-end justify-around gap-3 border-b border-gray-700">
-                {chartPeriods[period].map(item => (
-                  <div
-                    key={item.day}
-                    className="h-full flex-1 flex flex-col justify-end items-center gap-2"
-                  >
-                    <div className={`w-3/5 max-w-12 rounded-t-lg bg-linear-to-t from-red-950 to-red-500 hover:from-red-600 transition ${item.height}`} />
-                    <span className="text-xs text-gray-300">{item.day}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <AttendanceOverviewBox period={period} setPeriod={setPeriod} />
 
             <div className="bg-[#111218] border border-gray-800 rounded-2xl p-5">
               <h2 className="text-xl font-bold flex items-center gap-3 mb-8">
