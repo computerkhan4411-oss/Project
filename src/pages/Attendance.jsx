@@ -34,11 +34,11 @@ let Attendance = () => {
 
   let [records, setRecords] = useState([
     { id: 1, roll: "01", name: "Adil Khan", class: "10th A", status: "Present" },
-    { id: 2, roll: "02", name: "Usman Tariq", class: "10th A", status: "Absent" },
-    { id: 3, roll: "03", name: "Ahmed Khan", class: "10th B", status: "Present" },
-    { id: 4, roll: "04", name: "Hassan Ali", class: "10th B", status: "Present" },
-    { id: 5, roll: "05", name: "Bilal Ahmed", class: "9th A", status: "Leave" },
-    { id: 6, name: "Zainab Tariq", class: "9th A", status: "Present" }
+    { id: 2, roll: "02", name: "Naveed Khan", class: "10th A", status: "Absent" },
+    { id: 3, roll: "03", name: "Alyan Khan", class: "10th B", status: "Present" },
+    { id: 4, roll: "04", name: "Azan Ali", class: "10th B", status: "Present" },
+    { id: 5, roll: "05", name: "Talha Khan", class: "9th A", status: "Leave" },
+    { id: 6, roll: "06", name: "Fawad Khan", class: "9th A", status: "Present" }
   ]);
 
   let menu = [
