@@ -7,19 +7,22 @@ import {
   Calendar, Menu, GraduationCap, Activity, Settings
 } from "lucide-react";
 
+// SECTION: ADMIN INFO & PROFILE
 let adminInfo = {
-  image: "/admin.webp",
+  image: "/admin.png",
   fallbackLetter: "A",
-  name: "Abrahim",
+  name: "Adil Khan",
   role: "Administrator"
 };
 
+// SECTION: WELCOME BOX DATA
 let welcomeInfo = {
   title: "Welcome Back, Admin! 👋",
   subtitle: "Here's your attendance overview for today",
   datePath: "/attendance"
 };
 
+// SECTION: STATS CARDS DATA
 let studentsData = [
   { id: 1, name: "Ali Raza", class: "10th A", roll: "101", status: "Present" },
   { id: 2, name: "Usman Tariq", class: "10th A", roll: "102", status: "Absent" },
@@ -72,6 +75,7 @@ let menuItems = [
   { name: "Attendance", icon: ClipboardCheck, path: "/attendance" }
 ];
 
+// SECTION: ATTENDANCE OVERVIEW CHART DATA
 let chartPeriods = {
   "This Week": [
     { day: "Mon", height: "h-[55%]" },
@@ -112,6 +116,7 @@ let recentActivitiesList = [
   { text: "Report generated successfully", time: "15 min ago", color: "bg-red-500" }
 ];
 
+// SECTION: ADMIN INFO & PROFILE
 let AdminProfileBox = ({ adminImgError, setAdminImgError }) => (
   <div className="flex items-center gap-3 border-l border-gray-700 pl-4">
     {!adminImgError ? (
@@ -120,7 +125,7 @@ let AdminProfileBox = ({ adminImgError, setAdminImgError }) => (
           src={adminInfo.image}
           alt={adminInfo.name}
           onError={() => setAdminImgError(true)}
-          className="w-full h-full object-cover object-[50%_42%] scale-125 contrast-115 brightness-105"
+          className="w-full h-full object-cover object-[50%_20%] scale-115 contrast-110 brightness-105"
         />
       </div>
     ) : (
@@ -136,6 +141,7 @@ let AdminProfileBox = ({ adminImgError, setAdminImgError }) => (
   </div>
 );
 
+// SECTION: WELCOME BOX
 let WelcomeBox = ({ navigate }) => (
   <div className="flex flex-wrap items-center justify-between gap-5">
     <div>
@@ -168,6 +174,7 @@ let WelcomeBox = ({ navigate }) => (
   </div>
 );
 
+// SECTION: STATS CARDS
 let StatsBox = ({ navigate }) => (
   <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
     {statsCards.map(item => {
@@ -194,8 +201,10 @@ let StatsBox = ({ navigate }) => (
   </div>
 );
 
+// SECTION: ATTENDANCE OVERVIEW CHART
 let AttendanceOverviewBox = ({ period, setPeriod }) => (
   <div className="2xl:col-span-2 bg-[#111218] border border-gray-800 rounded-2xl p-5">
+    {/* Attendance Overview Heading & Period Buttons */}
     <div className="flex flex-wrap justify-between items-center gap-3 mb-8">
       <h2 className="text-xl font-bold flex items-center gap-3">
         <BarChart3 className="text-red-500" size={27} />
@@ -220,6 +229,7 @@ let AttendanceOverviewBox = ({ period, setPeriod }) => (
       </div>
     </div>
 
+    {/* Attendance Overview Bars & Bottom Line */}
     <div className="h-64 flex items-end justify-around gap-3 border-b border-gray-700">
       {chartPeriods[period].map(item => (
         <div
@@ -244,6 +254,7 @@ let Dashbord = () => {
 
   return (
     <div className="min-h-screen flex bg-[#050914] text-white">
+      {/* SECTION: SIDEBAR */}
       <aside className={`${open ? "w-64" : "w-20"} shrink-0 bg-[#080a10] border-r border-red-900/50 flex flex-col transition-all duration-300`}>
         <div>
           <div className="h-24 flex items-center justify-center gap-3 border-b border-red-900/40">
@@ -317,6 +328,7 @@ let Dashbord = () => {
       </aside>
 
       <main className="flex-1 min-w-0">
+        {/* SECTION: NAVBAR & NOTIFICATIONS */}
         <header className="h-20 bg-[#090b12] border-b border-red-900/50 flex items-center justify-between px-5 md:px-8 shadow-lg">
           <button type="button" onClick={() => setOpen(!open)} className="cursor-pointer">
             <Menu size={27} className="text-gray-300 hover:text-red-500" />
@@ -358,6 +370,7 @@ let Dashbord = () => {
           <div className="grid grid-cols-1 2xl:grid-cols-3 gap-5">
             <AttendanceOverviewBox period={period} setPeriod={setPeriod} />
 
+            {/* SECTION: CLASS-WISE ATTENDANCE */}
             <div className="bg-[#111218] border border-gray-800 rounded-2xl p-5">
               <h2 className="text-xl font-bold flex items-center gap-3 mb-8">
                 <Activity size={26} className="text-red-500" />
@@ -384,6 +397,7 @@ let Dashbord = () => {
           </div>
 
           <div className="grid grid-cols-1 2xl:grid-cols-5 gap-5">
+            {/* SECTION: QUICK ACTIONS */}
             <div className="2xl:col-span-3 bg-[#111218] border border-gray-800 rounded-2xl p-5">
               <h2 className="text-xl font-bold flex items-center gap-3 mb-6">
                 <Zap size={25} className="text-red-500" />
@@ -413,6 +427,7 @@ let Dashbord = () => {
               </div>
             </div>
 
+            {/* SECTION: RECENT ACTIVITY */}
             <div className="2xl:col-span-2 bg-[#111218] border border-red-900/40 rounded-2xl p-5">
               <div className="flex items-center justify-between mb-6">
                 <h2 className="text-xl font-bold flex items-center gap-3">
